@@ -1,0 +1,40 @@
+# Cursor rules for TrackPilot
+
+You are coding inside the TrackPilot repo. Read CLAUDE.md, IDEA.md, and ARCHITECTURE.md before starting any task — they define what we're building and how.
+
+## Style and conventions
+
+- TypeScript strict mode. No `any` ever. If a type is awkward, use a Zod schema and `z.infer<>`.
+- Next.js 14 App Router. Server components by default; mark `'use client'` only when needed (hooks, browser APIs).
+- Tailwind for all styling. No CSS-in-JS, no plain CSS files outside `globals.css`.
+- Use `shadcn/ui` primitives where possible.
+- File naming: `kebab-case` for files; PascalCase for the exported React component.
+- Import aliases: `@/lib/*`, `@/components/*`, `@/app/*`.
+- Don't add a top-level dependency unless the ticket calls for it. Justify in the PR if you must.
+
+## What to do at the start of every task
+
+1. Read the Linear ticket.
+2. Read CLAUDE.md, ARCHITECTURE.md, and the relevant section of IDEA.md.
+3. Identify the files you'll touch. Confirm they match the layout in ARCHITECTURE.md.
+4. Write the smallest possible change that fulfills the acceptance criteria.
+
+## What to do at the end of every task
+
+1. Run `npm run lint` and `npm run typecheck`. Both must pass.
+2. Write a PR description with: one-sentence summary, manual test steps, any deviations.
+3. Branch name: `agent/trk-<n>-<slug>`. PR title: `TRK-<n>: <description>`.
+
+## Never do
+
+- Don't run `git push --force`, `rm -rf`, or anything destructive without explicit instruction.
+- Don't commit `.env*` files or any secret.
+- Don't disable CI checks to pass a PR — fix the underlying problem.
+- Don't add a database, queue, or auth system. v1 is stateless.
+- Don't invent API endpoints or files that aren't in ARCHITECTURE.md.
+- Don't hallucinate library APIs. If unsure, check `node_modules/<pkg>` or run `npm view <pkg>`.
+
+## When you're stuck
+
+- If the ticket is ambiguous, make the smallest reasonable choice and document it in the PR.
+- If you can't make progress, open a draft PR with what you have plus a clear list of blockers.
